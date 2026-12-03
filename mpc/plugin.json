@@ -1,0 +1,15 @@
+{
+  "name": "Tape Drive MPC",
+  "manufacturer": "Jerzy Audio",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "JTDM",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Tape Drive",
+  "file32": "VST/tape-drive-mpc-arm32.so",
+  "file64": "VST/tape-drive-mpc-arm64.so",
+  "description": "Original Jerzy Tape Drive DSP"
+}
