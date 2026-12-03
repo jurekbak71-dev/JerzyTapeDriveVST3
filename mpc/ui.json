@@ -1,0 +1,93 @@
+{
+  "kit": "amber",
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "TAPE",
+      "controls": [
+        {
+          "param": "Tape Sat",
+          "widget": "knob"
+        },
+        {
+          "param": "Level",
+          "widget": "fader"
+        },
+        {
+          "param": "Dry",
+          "widget": "fader"
+        },
+        {
+          "param": "Shift",
+          "widget": "knob"
+        },
+        {
+          "param": "Gain",
+          "widget": "switch"
+        },
+        {
+          "param": "Bypass",
+          "widget": "switch"
+        },
+        {
+          "param": "Preamp",
+          "widget": "switch"
+        },
+        {
+          "param": "Preamp Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "Wow",
+          "widget": "knob"
+        },
+        {
+          "param": "Flutter",
+          "widget": "knob"
+        },
+        {
+          "param": "Tape Age",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "FILTER",
+      "controls": [
+        {
+          "param": "HPF",
+          "widget": "knob"
+        },
+        {
+          "param": "HPF Res",
+          "widget": "knob"
+        },
+        {
+          "param": "LPF",
+          "widget": "knob"
+        },
+        {
+          "param": "LPF Res",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "OPTO",
+      "controls": [
+        {
+          "param": "Opto Comp",
+          "widget": "knob"
+        },
+        {
+          "param": "Opto Makeup",
+          "widget": "knob"
+        },
+        {
+          "param": "Opto Bypass",
+          "widget": "switch"
+        }
+      ]
+    }
+  ]
+}
