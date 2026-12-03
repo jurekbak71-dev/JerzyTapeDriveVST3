@@ -1,0 +1,33 @@
+name: Tape Drive MPC
+on:
+  push:
+    branches: [mpc-gen2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Original DSP regression
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra tests/tapedrive_test.cpp -o /tmp/tapedrive-test
+          /tmp/tapedrive-test
+      - name: Fetch pinned MPC SDK
+        run: |
+          git clone https://github.com/inmusic-software/mpc-plugin-builder-sdk.git "$RUNNER_TEMP/mpc-sdk"
+          git -C "$RUNNER_TEMP/mpc-sdk" checkout c2a720c87dd68cec2d95fe0382099f9b279c3707
+      - name: Build and validate both ARM targets
+        run: python "$RUNNER_TEMP/mpc-sdk/tools/build.py" "$GITHUB_WORKSPACE/mpc"
+      - name: Host simulator
+        run: |
+          "$RUNNER_TEMP/mpc-sdk/.sdk-tools/host_sim" mpc/build/native/tape-drive-mpc.so test --seconds 3 --wav /tmp/tape.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tape-Drive-MPC
+          path: mpc/build/Jerzy Audio - VST - Tape Drive MPC/
+          if-no-files-found: error
