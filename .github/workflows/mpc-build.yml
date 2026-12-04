@@ -26,6 +26,23 @@ jobs:
       - name: Host simulator
         run: |
           "$RUNNER_TEMP/mpc-sdk/.sdk-tools/host_sim" mpc/build/native/tape-drive-mpc.so test --seconds 3 --wav /tmp/tape.wav
+      - name: Extended host simulation
+        run: |
+          set -euo pipefail
+          mkdir -p mpc/build/test-logs
+          sim="$RUNNER_TEMP/mpc-sdk/.sdk-tools/host_sim"
+          native="mpc/build/native/tape-drive-mpc.so"
+          for block in 32 64 96 128 192 256 512; do
+            timeout 180 "$sim" "$native" test --sr 44100 --block "$block" --seconds 2 --playing --seed "$block" | tee "mpc/build/test-logs/block-$block.log"
+            grep -q '^Result: PASS' "mpc/build/test-logs/block-$block.log"
+          done
+          timeout 180 "$sim" "$native" test --sr 44100 --block 128 --seconds 30 | tee mpc/build/test-logs/long.log
+          grep -q '^Result: PASS' mpc/build/test-logs/long.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-simulation-logs
+          path: mpc/build/test-logs/
       - uses: actions/upload-artifact@v4
         with:
           name: Tape-Drive-MPC
